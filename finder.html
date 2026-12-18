@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a Worker | KAUSHAL SETU</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">KAUSHAL <span>SETU.</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="worker.html">Join as Worker</a>
+        </div>
+
+        <a href="worker.html" class="nav-button">Register as Worker</a>
+    </nav>
+
+    <main class="finder-page">
+
+        <section class="finder-header">
+            <div class="section-label">FIND LOCAL PROFESSIONALS</div>
+
+            <h1>Find the Right <span>Person for the Job.</span></h1>
+
+            <p>
+                Discover skilled professionals in your village,
+                city or district.
+            </p>
+        </section>
+
+        <section class="search-panel">
+
+            <div class="search-field">
+                <label for="searchCategory">What service do you need?</label>
+
+                <select id="searchCategory">
+                    <option value="">All Services</option>
+                    <option>Plumber</option>
+                    <option>Electrician</option>
+                    <option>Computer Repair</option>
+                    <option>Laptop Repair</option>
+                    <option>AC Repair</option>
+                    <option>Welding</option>
+                    <option>Carpenter</option>
+                    <option>Tailor</option>
+                    <option>Painter</option>
+                    <option>Mason</option>
+                    <option>Mechanic</option>
+                    <option>Other</option>
+                </select>
+
+
+<!-- CUSTOMER GPS LOCATION -->
+
+<section class="customer-location-section">
+
+    <div>
+        <h3>Find Professionals Near You</h3>
+        <p>Discover skilled workers based on your current location.</p>
+    </div>
+
+    <button type="button" class="primary-button"
+        onclick="findWorkersNearMe()">
+        📍 FIND WORKERS NEAR ME
+    </button>
+
+    <p id="customerLocationMessage">
+        Your location has not been detected yet.
+    </p>
+
+</section>
+
+
+            </div>
+
+            <div class="search-field">
+                <label for="searchLocation">Village / City / District</label>
+
+                <input
+                    type="text"
+                    id="searchLocation"
+                    placeholder="e.g. Chandi, Nalanda"
+                >
+            </div>
+
+            <button class="primary-button search-button" onclick="findNearbyWorkers()">
+                SEARCH WORKERS →
+            </button>
+
+        </section>
+
+        <section class="results-section">
+
+            <div class="results-heading">
+                <div>
+                    <div class="section-label">AVAILABLE TALENT</div>
+                    <h2>Worker Directory</h2>
+                </div>
+
+                <span id="workerCount" class="worker-count">0 Workers</span>
+            </div>
+
+            <div id="workerResults" class="worker-results">
+                <p class="empty-message">Loading worker profiles...</p>
+            </div>
+
+        </section>
+
+        <section class="finder-cta">
+            <h2>Are you a skilled professional?</h2>
+            <p>Register today and connect with people looking for your skills.</p>
+
+            <a href="worker.html" class="primary-button">
+                JOIN AS WORKER ↗
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">KAUSHAL <span>SETU.</span></a>
+        <p>Connecting Skills With Opportunities.</p>
+        <p class="copyright">© 2026 KAUSHAL SETU. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

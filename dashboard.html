@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Dashboard | KAUSHAL SETU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <nav class="navbar">
+        <div class="logo">KAUSHAL <span>SETU</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="worker.html">Register</a>
+            <a href="finder.html">Find Workers</a>
+        </div>
+    </nav>
+
+    <header class="dashboard-header">
+        <p class="dashboard-tag">WORKER PORTAL</p>
+        <h1>Worker <span>Dashboard</span></h1>
+        <p>Manage your professional profile and work availability.</p>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Profile Login -->
+        <section class="dashboard-panel" id="profileLogin">
+            <h2>Access Your Profile</h2>
+            <p>Enter the phone number you used during registration.</p>
+
+            <div class="dashboard-input-group">
+                <label for="dashboardPhone">Registered Phone Number</label>
+                <input
+                    type="tel"
+                    id="dashboardPhone"
+                    placeholder="Enter your 10-digit phone number"
+                    maxlength="10"
+                >
+            </div>
+
+            <button class="primary-button" onclick="loadWorkerDashboard()">
+                LOAD MY PROFILE
+            </button>
+
+            <p id="dashboardLoginMessage" class="dashboard-message"></p>
+            <p class="dashboard-note">
+                Demo access only: phone-number lookup is not secure authentication.
+            </p>
+        </section>
+
+        <!-- Worker Profile -->
+        <section class="dashboard-panel" id="workerDashboard" hidden>
+
+            <div class="dashboard-profile-heading">
+                <div>
+                    <p class="dashboard-tag">YOUR PROFILE</p>
+                    <h2 id="dashboardWorkerName">Worker Name</h2>
+                    <p id="dashboardWorkerCategory">Professional</p>
+                </div>
+
+                <span id="dashboardStatus" class="dashboard-status">
+                    Available
+                </span>
+            </div>
+
+            <form id="dashboardForm">
+
+                <input type="hidden" id="dashboardWorkerId">
+
+                <div class="dashboard-section-title">
+                    <h3>Personal Information</h3>
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="dashboard-input-group">
+                        <label for="dashboardName">Full Name</label>
+                        <input type="text" id="dashboardName" required>
+                    </div>
+
+                    <div class="dashboard-input-group">
+                        <label for="dashboardPhoneEdit">Phone Number</label>
+                        <input type="tel" id="dashboardPhoneEdit"
+                               maxlength="10" required>
+                    </div>
+
+                    <div class="dashboard-input-group">
+                        <label for="dashboardVillage">Village / City</label>
+                        <input type="text" id="dashboardVillage" required>
+                    </div>
+
+                    <div class="dashboard-input-group">
+                        <label for="dashboardDistrict">District</label>
+                        <input type="text" id="dashboardDistrict" required>
+                    </div>
+
+                    <div class="dashboard-input-group">
+                        <label for="dashboardExperience">Experience</label>
+                        <input type="text" id="dashboardExperience" required>
+                    </div>
+
+                    <div class="dashboard-input-group">
+                        <label for="dashboardPrice">Starting Visit Price (₹)</label>
+                        <input type="number" id="dashboardPrice" min="0" required>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-section-title">
+                    <h3>Professional Details</h3>
+                </div>
+
+                <div class="dashboard-input-group">
+                    <label for="dashboardSkills">Skills</label>
+                    <textarea id="dashboardSkills" rows="3" required></textarea>
+                </div>
+
+                <div class="dashboard-input-group">
+                    <label for="dashboardPlaces">Places You Serve</label>
+                    <textarea id="dashboardPlaces" rows="2"></textarea>
+                </div>
+
+                <div class="dashboard-section-title">
+                    <h3>Working Schedule</h3>
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="dashboard-input-group">
+                        <label for="dashboardStartTime">Starting Time</label>
+                        <input type="time" id="dashboardStartTime" required>
+                    </div>
+
+                    <div class="dashboard-input-group">
+                        <label for="dashboardEndTime">Ending Time</label>
+                        <input type="time" id="dashboardEndTime" required>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-input-group">
+                    <label>Working Days</label>
+                    <div class="days-grid">
+                        <label><input type="checkbox" name="dashboardDays" value="Monday"> Monday</label>
+                        <label><input type="checkbox" name="dashboardDays" value="Tuesday"> Tuesday</label>
+                        <label><input type="checkbox" name="dashboardDays" value="Wednesday"> Wednesday</label>
+                        <label><input type="checkbox" name="dashboardDays" value="Thursday"> Thursday</label>
+                        <label><input type="checkbox" name="dashboardDays" value="Friday"> Friday</label>
+                        <label><input type="checkbox" name="dashboardDays" value="Saturday"> Saturday</label>
+                        <label><input type="checkbox" name="dashboardDays" value="Sunday"> Sunday</label>
+                    </div>
+                </div>
+
+                <div class="dashboard-availability">
+                    <label>
+                        <input type="checkbox" id="dashboardAvailable">
+                        I am currently available for work
+                    </label>
+                </div>
+
+                <div class="dashboard-actions">
+                    <button type="submit" class="primary-button">
+                        SAVE CHANGES
+                    </button>
+
+                    <button type="button" class="secondary-button"
+                            onclick="dashboardLogout()">
+                        LOG OUT
+                    </button>
+                </div>
+
+                <p id="dashboardSaveMessage" class="dashboard-message"></p>
+
+            </form>
+ 
+ 
+<!-- WORKER NOTIFICATIONS -->
+<div class="dashboard-section-title">
+    <h3>Notifications</h3>
+</div>
+
+<div id="workerNotifications" class="notification-container">
+    <p class="dashboard-message">
+        No new notifications.
+    </p>
+</div>
+
+
+ <!-- WORKER BOOKING REQUESTS -->
+
+<div class="dashboard-section-title">
+    <h3>Incoming Booking Requests</h3>
+</div>
+
+<div id="workerBookingRequests">
+
+    <p class="dashboard-message">
+        Loading booking requests...
+    </p>
+
+</div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 KAUSHAL SETU. Connecting Skills with Opportunities.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

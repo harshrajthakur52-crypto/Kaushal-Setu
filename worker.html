@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join as Worker | KAUSHAL SETU</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">KAUSHAL <span>SETU.</span></a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="finder.html">Find Workers</a>
+        </div>
+        <a href="finder.html" class="nav-button">Find a Professional</a>
+    </nav>
+
+    <main class="form-page">
+        <div class="form-shell">
+            <div class="form-header">
+                <div class="section-label">JOIN OUR NETWORK</div>
+                <h1>Turn Your <span>Skills</span> Into Opportunities.</h1>
+                <p>Create your professional profile and connect with people who need your services.</p>
+            </div>
+
+            <form id="workerRegistration">
+
+                <div class="form-section">
+                    <h2 class="form-section-title">01. Personal Information</h2>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="workerName">Full Name *</label>
+                            <input id="workerName" name="workerName" type="text" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="workerPhone">Phone Number *</label>
+                            <input id="workerPhone" name="workerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="workerVillage">Village / City *</label>
+                            <input id="workerVillage" name="workerVillage" type="text" placeholder="Enter village or city" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="workerDistrict">District *</label>
+                            <input id="workerDistrict" name="workerDistrict" type="text" placeholder="Enter district" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="workerEducation">Education</label>
+                            <select id="workerEducation" name="workerEducation">
+                                <option value="">Select education</option>
+                                <option>No Formal Education</option>
+                                <option>Below 10th</option>
+                                <option>10th Pass</option>
+                                <option>12th Pass</option>
+                                <option>ITI</option>
+                                <option>Diploma</option>
+                                <option>Graduate</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="workerLanguages">Languages Spoken</label>
+                            <input id="workerLanguages" name="workerLanguages" type="text" placeholder="e.g. Hindi, English, Bhojpuri">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="form-section-title">02. Professional Details</h2>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="workerCategory">Working Category *</label>
+                            <select id="workerCategory" name="workerCategory" required>
+                                <option value="">Select your service</option>
+                                <option>Plumber</option>
+                                <option>Electrician</option>
+                                <option>Computer Repair</option>
+                                <option>Laptop Repair</option>
+                                <option>AC Repair</option>
+                                <option>Welding</option>
+                                <option>Carpenter</option>
+                                <option>Tailor</option>
+                                <option>Painter</option>
+                                <option>Mason</option>
+                                <option>Mechanic</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="workerExperience">Experience *</label>
+                            <select id="workerExperience" name="workerExperience" required>
+                                <option value="">Select experience</option>
+                                <option>Fresher</option>
+                                <option>Less than 1 year</option>
+                                <option>1–3 years</option>
+                                <option>3–5 years</option>
+                                <option>5–10 years</option>
+                                <option>More than 10 years</option>
+                            </select>
+                        </div>
+
+                        <div class="field full-width">
+                            <label for="workerSkills">Skills and Services *</label>
+                            <textarea id="workerSkills" name="workerSkills" rows="4" placeholder="Describe the work you can do..." required></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="workerPlaces">Places Served (Optional)</label>
+                            <input id="workerPlaces" name="workerPlaces" type="number" min="0" placeholder="e.g. 25">
+                        </div>
+
+                        <div class="field">
+                            <label for="workerPrice">Starting Visit Price (₹) *</label>
+                            <input id="workerPrice" name="workerPrice" type="number" min="0" placeholder="e.g. 200" required>
+                        </div>
+                    </div>
+                </div>
+                
+<div class="form-section">
+    <h2 class="form-section-title">03. Work Location</h2>
+
+    <p class="field-help">
+        Share your location so customers can discover nearby professionals.
+    </p>
+
+    <button type="button" class="location-button" onclick="getWorkerLocation()">
+        📍 DETECT MY LOCATION
+    </button>
+
+    <p id="locationMessage" class="location-message">
+        Location not detected yet.
+    </p>
+
+    <input type="hidden" id="workerLatitude" name="workerLatitude">
+    <input type="hidden" id="workerLongitude" name="workerLongitude">
+</div>
+
+                <div class="form-section">
+                    <h2 class="form-section-title">03. Working Availability</h2>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="workerStartTime">Starting Time</label>
+                            <input id="workerStartTime" name="workerStartTime" type="time">
+                        </div>
+
+                        <div class="field">
+                            <label for="workerEndTime">Ending Time</label>
+                            <input id="workerEndTime" name="workerEndTime" type="time">
+                        </div>
+                    </div>
+
+                    <div class="field days-field">
+                        <label>Working Days</label>
+                        <div class="days-grid">
+                            <label><input type="checkbox" name="workingDays" value="Monday"> Monday</label>
+                            <label><input type="checkbox" name="workingDays" value="Tuesday"> Tuesday</label>
+                            <label><input type="checkbox" name="workingDays" value="Wednesday"> Wednesday</label>
+                            <label><input type="checkbox" name="workingDays" value="Thursday"> Thursday</label>
+                            <label><input type="checkbox" name="workingDays" value="Friday"> Friday</label>
+                            <label><input type="checkbox" name="workingDays" value="Saturday"> Saturday</label>
+                            <label><input type="checkbox" name="workingDays" value="Sunday"> Sunday</label>
+                        </div>
+                    </div>
+
+                    <label class="availability-check">
+                        <input type="checkbox" id="workerAvailable" name="workerAvailable" checked>
+                        I am currently available for work
+                    </label>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="form-section-title">04. Optional Certificate</h2>
+                    <div class="field">
+                        <label for="workerCertificate">Upload Skill Certificate (Optional)</label>
+                        <input id="workerCertificate" name="workerCertificate" type="file" accept=".pdf,.jpg,.jpeg,.png">
+                        <small class="field-help">For example: ITI certificate or other skill qualification. Demo only: the file itself is not uploaded or stored.</small>
+                    </div>
+                </div>
+
+                <div class="privacy-note">
+                    <strong>Privacy notice:</strong> This is a browser-based demo. Do not enter Aadhaar numbers or upload government ID documents. Your profile details are stored locally in this browser and are not securely uploaded to a server.
+                </div>
+
+                <div id="workerMessage" class="form-message" role="status"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">REGISTER AS WORKER <span>↗</span></button>
+                    <a href="index.html" class="secondary-button">BACK TO HOME</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">KAUSHAL <span>SETU.</span></a>
+        <p>Connecting Skills With Opportunities.</p>
+        <p class="copyright">© 2026 KAUSHAL SETU. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

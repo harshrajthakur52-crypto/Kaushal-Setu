@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | KAUSHAL SETU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <nav class="navbar">
+        <div class="logo">KAUSHAL <span>SETU</span></div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="finder.html">Find Workers</a>
+            <a href="dashboard.html">Worker Dashboard</a>
+        </div>
+    </nav>
+
+    <header class="dashboard-header">
+        <p class="dashboard-tag">CUSTOMER PORTAL</p>
+        <h1>My <span>Bookings</span></h1>
+        <p>Track your service requests and booking updates.</p>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-panel" id="customerLogin">
+
+            <h2>Access Your Bookings</h2>
+
+            <p>Enter the phone number used when submitting your booking.</p>
+
+            <div class="dashboard-input-group">
+                <label for="customerDashboardPhone">
+                    Registered Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="customerDashboardPhone"
+                    maxlength="10"
+                    placeholder="Enter your 10-digit phone number"
+                >
+            </div>
+
+            <button class="primary-button"
+                    onclick="loadCustomerBookings()">
+                VIEW MY BOOKINGS
+            </button>
+
+            <p id="customerLoginMessage" class="dashboard-message"></p>
+
+            <p class="dashboard-note">
+                Demo access only. Phone-number lookup is not secure authentication.
+            </p>
+
+        </section>
+
+        <section class="dashboard-panel" id="customerBookingDashboard" hidden>
+
+            <div class="dashboard-profile-heading">
+                <div>
+                    <p class="dashboard-tag">CUSTOMER DASHBOARD</p>
+                    <h2>My Booking History</h2>
+                </div>
+            </div>
+
+            <div id="customerBookingResults"></div>
+
+         <!-- CUSTOMER NOTIFICATIONS -->
+         <div class="dashboard-section-title">
+         <h3>Notifications</h3>
+         </div>
+
+<div id="customerNotifications" class="notification-container">
+    <p class="dashboard-message">
+        No new notifications.
+    </p>
+</div>
+
+
+ 
+
+            <div class="dashboard-actions">
+                <button type="button"
+                        class="secondary-button"
+                        onclick="customerDashboardLogout()">
+                    LOG OUT
+                </button>
+
+                <a href="finder.html" class="book-worker-button">
+                    FIND MORE WORKERS
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 KAUSHAL SETU. Connecting Skills with Opportunities.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+

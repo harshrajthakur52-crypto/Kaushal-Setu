@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Professional | KAUSHAL SETU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <nav class="navbar">
+        <div class="logo">KAUSHAL <span>SETU</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="finder.html">Find Workers</a>
+            <a href="dashboard.html">Worker Dashboard</a>
+        </div>
+    </nav>
+
+    <header class="dashboard-header">
+        <p class="dashboard-tag">SERVICE BOOKING</p>
+        <h1>Book a <span>Professional</span></h1>
+        <p>Tell us what service you need.</p>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-panel">
+
+            <h2>Booking Details</h2>
+
+            <p id="bookingWorkerInfo">
+                Selected professional details will appear here.
+            </p>
+
+            <form id="bookingForm">
+
+                <input type="hidden" id="bookingWorkerId">
+
+                <div class="dashboard-input-group">
+                    <label for="customerName">Your Full Name</label>
+                    <input type="text" id="customerName" required
+                           placeholder="Enter your name">
+                </div>
+
+                <div class="dashboard-input-group">
+                    <label for="customerPhone">Your Phone Number</label>
+                    <input type="tel" id="customerPhone"
+                           maxlength="10" required
+                           placeholder="10-digit phone number">
+                </div>
+
+                <div class="dashboard-input-group">
+                    <label for="serviceDate">Preferred Date</label>
+                    <input type="date" id="serviceDate" required>
+                </div>
+
+                <div class="dashboard-input-group">
+                    <label for="serviceTime">Preferred Time</label>
+                    <input type="time" id="serviceTime" required>
+                </div>
+
+                <div class="dashboard-input-group">
+                    <label for="customerAddress">Service Address</label>
+                    <textarea id="customerAddress" rows="3"
+                              required
+                              placeholder="Enter your complete address"></textarea>
+                </div>
+
+                <div class="dashboard-input-group">
+                    <label for="workDescription">Describe the Work</label>
+                    <textarea id="workDescription" rows="4"
+                              required
+                              placeholder="Explain what work you need"></textarea>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    SEND BOOKING REQUEST
+                </button>
+
+                <p id="bookingMessage" class="dashboard-message"></p>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 KAUSHAL SETU. Connecting Skills with Opportunities.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
